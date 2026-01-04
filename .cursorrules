@@ -1,0 +1,59 @@
+# Claude Code Instructions for Shopify App Scaffold
+
+## Project Context
+This is a Shopify App Scaffold template that provides:
+- FastAPI backend with Shopify OAuth integration
+- React frontend with TypeScript
+- AI-powered CRUD code generation using Claude
+- Shopify CLI integration for development workflow
+
+## Kickoff Instructions
+
+When starting a new Shopify app project:
+
+1. **Copy Template**: `cp -r shopify-app-scaffold my-app-name`
+2. **Initialize**: Run `npm install -g @shopify/cli && shopify auth login`
+3. **Configure**: Copy `.env.template` to `.env` and add Claude API key
+4. **Develop**: Run `shopify app dev` to start development servers
+5. **Generate CRUD**: Use the AI generator in the app to create new entities
+
+## Code Generation Workflow
+
+### For New CRUD Entities:
+1. Open the AI Code Generator in the running app
+2. Specify: entity name, fields, operations
+3. Copy generated code to appropriate files:
+   - Backend model → `web/backend/app/db/models.py`
+   - Backend API → `web/backend/app/api/new_entity.py`
+   - Frontend component → `web/frontend/src/components/`
+4. Update main.py to include new router
+5. Test the new CRUD functionality
+
+### File Structure Expectations:
+- Backend: `web/backend/app/` (FastAPI with SQLAlchemy)
+- Frontend: `web/frontend/src/` (React with TypeScript)
+- Config: `shopify.app.toml` (Shopify CLI configuration)
+- Environment: `.env` (API keys and settings)
+
+## Development Best Practices
+
+- Use the AI generator for consistent CRUD patterns
+- Follow FastAPI conventions for backend APIs
+- Use React Query for frontend data fetching
+- Test with Shopify development stores
+- Deploy using `shopify app deploy`
+
+## Common Tasks
+
+- **Add new entity**: Use AI generator, then manually integrate
+- **Modify existing CRUD**: Update model, API, and frontend accordingly
+- **Add Shopify webhooks**: Configure in shopify.app.toml and handle in backend
+- **Database changes**: Use Alembic for migrations
+- **Frontend styling**: Use Tailwind or custom CSS as needed
+
+## Error Handling
+
+- Backend errors: Check FastAPI logs and database connections
+- Frontend errors: Check React dev tools and API responses
+- Shopify errors: Verify app configuration and scopes
+- AI generation: Ensure Claude API key is valid and has sufficient credits
