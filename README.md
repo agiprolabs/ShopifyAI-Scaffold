@@ -1,6 +1,11 @@
 # Shopify App Scaffold Template
 
+[![GitHub Repo](https://img.shields.io/badge/GitHub-ShopifyAI--Scaffold-blue?style=flat&logo=github)](https://github.com/agiprolabs/ShopifyAI-Scaffold)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
+
 A comprehensive template for building Shopify apps with CRUD operations, featuring AI-powered code generation for rapid development.
+
+**Repository**: https://github.com/agiprolabs/ShopifyAI-Scaffold
 
 ## Architecture Overview
 
@@ -67,10 +72,11 @@ export CLAUDE_API_KEY="your_claude_api_key_here"
 
 ### Option 2: Manual Setup
 1. Install Shopify CLI: `npm install -g @shopify/cli`
-2. Clone or copy this template
-3. Run `shopify app dev` to start development with ngrok tunnel
-4. Access your app through the Shopify Admin
-5. Use the AI code generator to create CRUD operations
+2. Clone from GitHub: `git clone https://github.com/agiprolabs/ShopifyAI-Scaffold.git my-shopify-app`
+3. Change to project directory: `cd my-shopify-app`
+4. Run `shopify app dev` to start development with ngrok tunnel
+5. Access your app through the Shopify Admin
+6. Use the AI code generator to create CRUD operations
 
 ## 🤖 AI-Assisted Development
 
@@ -110,8 +116,8 @@ npm install -g @shopify/cli
 ### 2. Setup Development Environment
 
 ```bash
-# Copy the scaffold
-cp -r shopify-app-scaffold my-shopify-app
+# Clone from GitHub
+git clone https://github.com/agiprolabs/ShopifyAI-Scaffold.git my-shopify-app
 cd my-shopify-app
 
 # Login to Shopify

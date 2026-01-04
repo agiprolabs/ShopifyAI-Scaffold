@@ -2,6 +2,7 @@
 
 # Shopify App Scaffold - Project Kickoff Script
 # This script automates the initial setup of a new Shopify app project
+# Repository: https://github.com/agiprolabs/ShopifyAI-Scaffold
 
 set -e  # Exit on any error
 
@@ -81,16 +82,17 @@ get_project_name() {
 setup_project() {
     log_info "Setting up project: $PROJECT_NAME"
 
-    # Copy scaffold
+    # Clone scaffold from GitHub
     if [ -d "$PROJECT_NAME" ]; then
         log_warning "Directory $PROJECT_NAME already exists. Backing up..."
         mv "$PROJECT_NAME" "${PROJECT_NAME}.backup.$(date +%s)"
     fi
 
-    cp -r shopify-app-scaffold "$PROJECT_NAME"
+    log_info "Cloning ShopifyAI-Scaffold from GitHub..."
+    git clone https://github.com/agiprolabs/ShopifyAI-Scaffold.git "$PROJECT_NAME"
     cd "$PROJECT_NAME"
 
-    log_success "Project scaffold copied"
+    log_success "Project scaffold cloned from GitHub"
 }
 
 # Install Shopify CLI
@@ -125,19 +127,16 @@ setup_environment() {
 
 # Initialize git
 init_git() {
-    log_info "Initializing Git repository..."
+    log_info "Setting up Git repository..."
 
-    git init
+    # Remove the origin remote (points to scaffold repo)
+    git remote remove origin
+
+    # Initialize as new project
     git add .
-    git commit -m "feat: initialize Shopify app with scaffold template
+    git commit --amend --no-edit --reset-author
 
-- FastAPI backend with Shopify OAuth
-- React frontend with TypeScript
-- AI-powered CRUD code generation
-- Shopify CLI integration
-- Production-ready configuration"
-
-    log_success "Git repository initialized"
+    log_success "Git repository configured for new project"
 }
 
 # Install dependencies
